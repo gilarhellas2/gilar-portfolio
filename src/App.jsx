@@ -2,12 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowUpRight,
   Globe,
-  Video,
-  Palette,
   Cpu,
-  Layers,
-  Mic,
-  Calendar,
   X,
   ExternalLink,
   Mail,
@@ -19,11 +14,19 @@ import {
   Sparkles,
   CheckCircle2,
   Play,
-  ChevronRight
+  ChevronRight,
+  Printer,
+  Monitor,
+  Calendar,
+  Video,
+  Mic,
+  Megaphone,
+  Bot,
+  Image as ImageIcon
 } from 'lucide-react';
 
 // ==========================================
-// DATA SECTION (EDIT YOUR LINKS & CONTENT HERE)
+// DATA SECTION (EDIT YOUR LINKS & IMAGES HERE)
 // ==========================================
 const PROFILE = {
   name: 'Muhammad Gilar Helas Duta',
@@ -32,13 +35,11 @@ const PROFILE = {
   email: 'mailto:YOUR_EMAIL@gmail.com',
   whatsapp: 'https://wa.me/628XXXXXXXXXX',
   linkedin: 'https://linkedin.com/in/YOUR_LINKEDIN_HANDLE',
-  github: 'https://github.com/YOUR_GITHUB_USERNAME',
+  github: 'https://github.com/teamcreativeagratama-web',
   cvDrive: 'https://drive.google.com/YOUR_CV_LINK',
   portfolioDrive: 'https://drive.google.com/YOUR_PORTFOLIO_FOLDER_LINK',
-  notion: 'https://notion.so/YOUR_NOTION_PAGE',
   liveWeb: 'https://www.centralsaktimotor.com',
   igCentral: 'https://instagram.com/centralsaktiofficial',
-  igAgratama: 'https://instagram.com/centralsakti.agratama',
   igMegaban: 'https://instagram.com/megaban.id',
 };
 
@@ -49,146 +50,323 @@ const METRICS = [
   { value: '9:16', label: 'Motion & AI Reels', sub: 'Procedural Canvas & Audio Workflows' },
 ];
 
-const CATEGORIES = [
-  'All',
-  'Digital & Physical Design',
-  'Event Organizer',
-  'Public Speaking',
-  'Web & Data',
-  'Video & AI',
+// 8 Clean Master Pillars in Flash View ("All")
+const SHOWCASE = [
+  {
+    id: 'digital-branding',
+    title: 'Digital Branding & Graphic Design',
+    category: 'Digital Branding',
+    subtitle: 'Promo, E-Catalog, E-Brochure, Digital Signage, Leaflets & Social Media',
+    icon: Monitor,
+    accent: 'from-sky-500/20 to-blue-500/10',
+    role: 'Digital Brand & Graphic Designer',
+    tools: ['Graphic Design', 'Photoshop', 'Canva', 'Figma', 'CorelDraw', 'AI Asset Prompts'],
+    subCategories: [
+      {
+        name: 'Promo & Campaign Key Visuals',
+        desc: 'Monthly H1/H2/H3 promotional posters, 12.12/KADO campaigns, recruitment posters, and thematic campaign artwork (3:4 & 1:1).',
+        image: '',
+        link: 'https://instagram.com/centralsaktiofficial',
+      },
+      {
+        name: 'E-Catalog & E-Brochure',
+        desc: 'Interactive product catalogs (Scoopy, Genio, 64-model pricelists) and digital brochures tailored for WhatsApp & sales teams.',
+        image: '',
+        link: 'https://www.centralsaktimotor.com',
+      },
+      {
+        name: 'Digital Signage & Event Leaflets',
+        desc: 'In-store dealership digital signage displays, event leaflets, and live streaming overlay templates (TikTok & Shopee Live).',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Social Media Needs',
+        desc: 'Consistent feeds, carousels, story templates, and Shopee storefront banners across @centralsaktiofficial, @centralsakti.agratama, and @megaban.id.',
+        image: '',
+        link: 'https://instagram.com/megaban.id',
+      },
+    ],
+  },
+  {
+    id: 'physical-branding',
+    title: 'Physical Branding & Merchandise',
+    category: 'Physical Branding',
+    subtitle: 'Apparel, MMT, Umbul-Umbul, Calendars, Cards, Displays & Merch',
+    icon: Printer,
+    accent: 'from-amber-500/20 to-orange-500/10',
+    role: 'Graphic, Print & Production Designer',
+    tools: ['Graphic Design', 'CorelDraw', 'DTF / Plastisol', 'UV DTF', 'Epson L14150 A3', 'Vendor QC'],
+    subCategories: [
+      {
+        name: 'Branding & Merch (Tissue, Kaos, Gelas, Vest)',
+        desc: 'Co-branded tissue boxes, Cotton Combed 24s/30s T-shirts, vests/rompi, mugs/glasses, tumblers, pouches, hand fans (kipas), pins, and keychains.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'MMT & Outdoor Signage',
+        desc: 'Large-format MMT banners (spanduk), T-banners, X-banners, stage backdrops, and 100 pcs of 4.8m × 0.9m umbul-umbul supported by FIF.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Corporate Print & Cards',
+        desc: '2027 corporate calendars (3 variants, 800 pcs), promotional vouchers, and AHASS Membership cards.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'POS Displays, Wobblers & Stickers',
+        desc: 'Wobblers, service reminder stickers, brochures, and acrylic desk displays deployed across 10 branches and service posts.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
+  {
+    id: 'promotion',
+    title: 'Promotion Campaigns',
+    category: 'Promotion',
+    subtitle: 'Offline Activation & Online Conversion Programs',
+    icon: Megaphone,
+    accent: 'from-pink-500/20 to-rose-500/10',
+    role: 'Promotion Strategist & Campaign Lead',
+    tools: ['Juklak Promo', 'Activation Gimmicks', 'TikTok Live', 'Google Review Growth', 'Membership'],
+    subCategories: [
+      {
+        name: 'Offline Promotions',
+        desc: 'Multi-million rupiah lucky draws (undian berhadiah), discount vouchers, spin wheel activations, mystery pull prizes (hadiah cabutan), vending claw machines, and seasonal thematic promos (Free Goat for Eid al-Adha, Angpao for Lunar New Year, Fitrah Promo for Eid al-Fitr).',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Online Promotions',
+        desc: 'Special TikTok Live streaming promos, AHASS Membership loyalty perks, and special rewards for customers submitting Google Reviews.',
+        image: '',
+        link: 'https://instagram.com/centralsaktiofficial',
+      },
+    ],
+  },
+  {
+    id: 'ai-automation',
+    title: 'AI Workflows & Automation',
+    category: 'AI',
+    subtitle: 'CS Chatbot AI (Cekat.AI), Generative Assets & Motion Automation',
+    icon: Bot,
+    accent: 'from-cyan-500/20 to-sky-500/10',
+    role: 'AI Enthusiast & Workflow Architect',
+    tools: ['Cekat.AI (WhatsApp API)', 'Claude', 'ChatGPT', 'Gemini', 'Veo', 'HeyGen', 'HTML5 Canvas'],
+    subCategories: [
+      {
+        name: 'CS Chatbot AI (Cekat.AI)',
+        desc: 'Automated WhatsApp Business API customer service agent (CINTA) via Cekat.AI handling inquiries, promo info, and branch routing 24/7.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Generative AI Image & Prompts',
+        desc: 'Structured agency-grade prompt engineering with strict 10%–20% safe-zone rules and layered background-to-text workflows.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'AI Video & Procedural Motion',
+        desc: 'Automated 9:16 vertical videos combining HTML5 Canvas, synthesized SFX, voiceovers, Veo, HeyGen, Pippit, and CapCut.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
+  {
+    id: 'event-organizer',
+    title: 'Event Organizer',
+    category: 'Event Organizer',
+    subtitle: 'International, National & Regional Event Leadership',
+    icon: Calendar,
+    accent: 'from-rose-500/20 to-red-500/10',
+    role: 'LO, PIC & Event Promoter',
+    tools: ['Stakeholder Management', 'Run-of-Show', 'Logistics', 'Event Branding'],
+    subCategories: [
+      {
+        name: 'International',
+        desc: 'TEDx UNS — Liaison Officer (LO). Managed end-to-end speaker coordination, schedules, hospitality, and stage readiness.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'National',
+        desc: 'Pelindo 3 Goes to Campus — Person in Charge (PIC). Led event execution, venue flow, cross-team coordination, and corporate stakeholder alignment.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Regional',
+        desc: 'Honda Vario 125 Street Rolling City with Paguyuban Honda Soloraya, plus branch-wide promotional setups and SOP socializations across Solo Raya.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
+  {
+    id: 'video-production',
+    title: 'Video Production, Shooting & Photography',
+    category: 'Video & Photo',
+    subtitle: 'Take Shooting, Editing, Basic Photography, Company Profile & Reels',
+    icon: Video,
+    accent: 'from-violet-500/20 to-purple-500/10',
+    role: 'Videographer, Video Editor & Basic Photographer',
+    tools: ['Take Shooting', 'Video Editing', 'Basic Photography', 'CapCut', 'HTML5 Canvas', 'Veo', 'HeyGen'],
+    subCategories: [
+      {
+        name: 'Take Shooting, Editing & Basic Photography',
+        desc: 'On-site video shooting (framing, camera movement, audio capture), post-production editing, and basic product/event photography for dealership units, workshops, and brand campaigns.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Company Profile',
+        desc: 'Structured brand storytelling videos highlighting dealership networks, workshops, and corporate milestones.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'B-Roll Product Showcase',
+        desc: 'Crisp automotive unit, tire, and service showcase reels highlighting key features and visual angles.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Motion Graphic',
+        desc: 'Automated 1080×1920 vertical motion graphics built with HTML5 Canvas, synthesized SFX, and strict TikTok/Reels safe zones.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Short Viral Content',
+        desc: 'Fast-paced 9:16 Reels/TikTok hooks and trend-driven automotive content engineered for reach and engagement.',
+        image: '',
+        link: 'https://instagram.com/megaban.id',
+      },
+      {
+        name: 'Education Content',
+        desc: 'Informative short-form explainers on motorcycle maintenance, tire/spooring care, and faceless YouTube Shorts channels.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
+  {
+    id: 'web-data',
+    title: 'Web & Data Systems',
+    category: 'Web & Data',
+    subtitle: 'Website, Apps Script, Looker Studio, Promo & Review Automation',
+    icon: Globe,
+    accent: 'from-emerald-500/20 to-teal-500/10',
+    role: 'Full-Stack Web & Analytics Developer',
+    tools: ['React', 'Tailwind CSS', 'Supabase', 'Cloudflare', 'Google Apps Script', 'Looker Studio', 'Apify'],
+    subCategories: [
+      {
+        name: 'Website',
+        desc: 'Live corporate catalog www.centralsaktimotor.com built with React, Tailwind CSS, Supabase, and Cloudflare.',
+        image: '',
+        link: 'https://www.centralsaktimotor.com',
+      },
+      {
+        name: 'Google Apps Script',
+        desc: 'Custom live web dashboards tracking AHASS Membership activation, benefit claims, and branch operational metrics.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Looker Studio',
+        desc: 'Executive reporting suites visualizing multi-branch promotional metrics, KPIs, and period comparisons.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Promo Monitoring',
+        desc: 'Real-time tracking dashboard for H1/H2/H3 promotional realizations, redemptions, and branch target pacing.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Automated Google Review Monitoring',
+        desc: 'Automated Google Maps review scraping & pacing tracker across 10 branches using Apify and live dashboards.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Credit Simulator',
+        desc: 'Interactive motorcycle credit simulation module embedded directly into the web catalog covering 64 variants.',
+        image: '',
+        link: 'https://www.centralsaktimotor.com',
+      },
+      {
+        name: 'Automation Daily Report',
+        desc: 'Automated daily/weekly branch reporting workflows replacing manual spreadsheet recaps.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 's.id & Linktr.ee',
+        desc: 'Centralized link-in-bio microsites organizing dealership branches, promos, live streaming, and customer service links.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
+  {
+    id: 'public-speaking',
+    title: 'Public Speaking',
+    category: 'Public Speaking',
+    subtitle: '30+ Campuses in Central Java & Corporate Socializations',
+    icon: Mic,
+    accent: 'from-purple-500/20 to-fuchsia-500/10',
+    role: 'Keynote Speaker & Facilitator',
+    tools: ['Public Speaking', 'Policy Frameworks', 'SOP Training', 'Audience Engagement'],
+    subCategories: [
+      {
+        name: '30+ Campuses (Student Legislative Speaker)',
+        desc: 'Delivered legislative, leadership, and organizational strategy talks across more than 30 university campuses in Central Java.',
+        image: '',
+        link: '',
+      },
+      {
+        name: 'Branch-Wide SOP Socializations',
+        desc: 'Led online standardization sessions covering AHASS Membership, Google Review targets, and live streaming SOPs for branch teams.',
+        image: '',
+        link: '',
+      },
+    ],
+  },
 ];
 
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'Central Sakti Web Catalog & Credit Simulator',
-    category: 'Web & Data',
-    client: 'Honda Central Sakti Group',
-    role: 'Full-Stack Developer & Digital Lead',
-    tools: ['React', 'Tailwind CSS', 'Supabase', 'Cloudflare Pages'],
-    summary:
-      'Built and launched www.centralsaktimotor.com showcasing 64 Honda motorcycle variants, interactive credit simulations, December 2026 regular pricelists, and live branch reviews.',
-    impact: 'Centralized multi-branch product discovery and digital lead generation.',
-    link: 'https://www.centralsaktimotor.com',
-    accent: 'from-blue-500/20 to-cyan-500/10',
-  },
-  {
-    id: 2,
-    title: 'Multi-Branch Performance & Membership Dashboards',
-    category: 'Web & Data',
-    client: 'Honda Central Sakti (10 Branches)',
-    role: 'Systems & Analytics Architect',
-    tools: ['Google Apps Script', 'Looker Studio', 'Google Sheets', 'Apify'],
-    summary:
-      'Automated web dashboards tracking AHASS Membership activation, Google Review pacing across 10 branches, and Cekat.AI WhatsApp customer service analytics.',
-    impact: 'Replaced manual branch reporting with real-time executive visibility.',
-    link: '',
-    accent: 'from-emerald-500/20 to-teal-500/10',
-  },
-  {
-    id: 3,
-    title: 'Physical Branding, Vendor & Print Collateral',
-    category: 'Digital & Physical Design',
-    client: 'Honda Central Sakti & Soto Gading 1',
-    role: 'Graphic & Brand Designer',
-    tools: ['Canva', 'Photoshop', 'CorelDraw', 'DTF / UV DTF'],
-    summary:
-      'End-to-end physical and digital asset production: 2027 corporate calendars (800 pcs), 4.8m umbul-umbul (100 pcs), brochures, X-banners, acrylic displays, Cotton Combed 24s/30s apparel, mugs, tissue boxes, and vendor signage.',
-    impact: 'Cohesive omnichannel brand presence across dealerships, AHASS workshops, and co-branded partners.',
-    link: '',
-    accent: 'from-amber-500/20 to-orange-500/10',
-  },
-  {
-    id: 4,
-    title: 'TEDx UNS — Liaison Officer',
-    category: 'Event Organizer',
-    client: 'TEDx UNS',
-    role: 'Liaison Officer (LO)',
-    tools: ['Stakeholder Management', 'Run-of-Show', 'Logistics'],
-    summary:
-      'Managed end-to-end speaker coordination, schedules, hospitality, and stage readiness to deliver a seamless TEDx event experience.',
-    impact: 'Zero-friction speaker transitions and strong partner satisfaction.',
-    link: '',
-    accent: 'from-rose-500/20 to-red-500/10',
-  },
-  {
-    id: 5,
-    title: 'Pelindo 3 Goes to Campus — Person in Charge',
-    category: 'Event Organizer',
-    client: 'Pelindo 3',
-    role: 'Person in Charge (PIC)',
-    tools: ['Project Leadership', 'Cross-Team Ops', 'Event Branding'],
-    summary:
-      'Led full event execution, venue flow, cross-functional committee coordination, and corporate stakeholder alignment for Pelindo 3’s campus roadshow.',
-    impact: 'Delivered high student engagement and smooth corporate execution.',
-    link: '',
-    accent: 'from-indigo-500/20 to-blue-500/10',
-  },
-  {
-    id: 6,
-    title: 'Student Legislative Speaker (30+ Campuses)',
-    category: 'Public Speaking',
-    client: 'Central Java Universities',
-    role: 'Keynote & Workshop Speaker',
-    tools: ['Public Speaking', 'Policy Frameworks', 'Audience Engagement'],
-    summary:
-      'Delivered legislative, leadership, and organizational strategy talks across more than 30 university campuses in Central Java.',
-    impact: 'Trusted communicator skilled at simplifying complex frameworks for large audiences.',
-    link: '',
-    accent: 'from-purple-500/20 to-fuchsia-500/10',
-  },
-  {
-    id: 7,
-    title: 'Rolling City Vario 125 Street & Branch Socializations',
-    category: 'Event Organizer',
-    client: 'Paguyuban Honda Soloraya & Central Sakti',
-    role: 'Event Promoter & Lead Facilitator',
-    tools: ['Event Branding', 'Video Recap', 'SOP Training'],
-    summary:
-      'Coordinated community event promos and recap videos for Honda Vario 125 Street Rolling City, plus led branch-wide online socialization on AHASS Membership, Google Reviews, and live streaming SOPs.',
-    impact: 'Unified promotional standards across dealership teams and local riding communities.',
-    link: '',
-    accent: 'from-sky-500/20 to-blue-500/10',
-  },
-  {
-    id: 8,
-    title: '9:16 AI & Procedural Motion Graphic Reels',
-    category: 'Video & AI',
-    client: 'Mega Ban (@megaban.id) & Multi-Channel Lab',
-    role: 'AI Video Workflow Engineer',
-    tools: ['HTML5 Canvas', 'Claude', 'CapCut', 'Veo', 'HeyGen'],
-    summary:
-      'Engineered automated 1080×1920 vertical videos with synthesized sound effects, voiceover sync, and strict UI safe zones for automotive promos and faceless short-form channels.',
-    impact: 'Cut short-form video turnaround time while keeping sharp, agency-grade layout discipline.',
-    link: 'https://instagram.com/megaban.id',
-    accent: 'from-violet-500/20 to-purple-500/10',
-  },
-];
+const CATEGORIES = ['All', ...SHOWCASE.map((s) => s.category)];
 
 const STACK = [
   {
-    icon: Palette,
-    title: 'Digital & Physical Design',
-    items: ['Brochures, X-Banners & Calendars', 'Vendor & Partner Branding', 'Apparel (24s/30s) & DTF Merch', '3:4 & 9:16 Safe-Zone Layouts'],
+    icon: Monitor,
+    title: 'Digital & Physical Branding',
+    items: ['Promo, E-Catalog, E-Brochure & Signage', 'MMT, X/T-Banner, Backdrop & Umbul-Umbul', 'Calendars, Vouchers, Cards & Displays', 'Shirts, Vests, Tumblers, Pouches, Pins & Mugs'],
+  },
+  {
+    icon: Megaphone,
+    title: 'Promotion & Events',
+    items: ['Offline Activations & Thematic Promos', 'TikTok Live, Membership & Review Promos', 'Event Ops (International/National/Regional)', 'Public Speaking (30+ Campuses)'],
   },
   {
     icon: Cpu,
-    title: 'AI & Motion Automation',
-    items: ['Generative AI Prompt Systems', 'HTML5 Canvas 9:16 Motion', 'HeyGen, Veo, Pippit & CapCut', 'Cekat.AI WhatsApp Automation'],
-  },
-  {
-    icon: Layers,
-    title: 'Event, Marketing & Ads',
-    items: ['Meta Ads & Social Monitoring', 'Event Ops (LO & PIC)', 'KOL Screening & Juklak Promo', 'Local SEO & Google Reviews'],
+    title: 'AI, Video & Photography',
+    items: ['Take Shooting, Editing & Basic Photography', 'Company Profile, B-Roll & Viral Reels', 'CS Chatbot AI (Cekat.AI WhatsApp API)', 'HTML5 Canvas, Veo, HeyGen & CapCut'],
   },
   {
     icon: Globe,
     title: 'Web & Data Systems',
-    items: ['React, Vite & Tailwind CSS', 'Supabase & Cloudflare Pages', 'Google Apps Script Dashboards', 'Looker Studio & Apify'],
+    items: ['React, Tailwind, Supabase & Cloudflare', 'Google Apps Script & Looker Studio', 'Promo & Google Review Automation', 'Credit Simulator, s.id & Linktr.ee'],
   },
 ];
 
-// Live animated 9:16 canvas preview component
 function MotionCanvasPreview() {
   const canvasRef = useRef(null);
 
@@ -211,7 +389,6 @@ function MotionCanvasPreview() {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Animated subtle grid
       ctx.strokeStyle = 'rgba(255,255,255,0.04)';
       ctx.lineWidth = 1;
       const step = 28;
@@ -228,7 +405,6 @@ function MotionCanvasPreview() {
         ctx.stroke();
       }
 
-      // Glowing orbs
       const orbX = w * 0.5 + Math.sin(t) * 35;
       const orbY = h * 0.45 + Math.cos(t * 0.8) * 40;
       const radial = ctx.createRadialGradient(orbX, orbY, 10, orbX, orbY, 110);
@@ -238,7 +414,6 @@ function MotionCanvasPreview() {
       ctx.fillStyle = radial;
       ctx.fillRect(0, 0, w, h);
 
-      // Safe zone indicator lines
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -249,7 +424,6 @@ function MotionCanvasPreview() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Soundwave bars
       const bars = 12;
       const startX = w * 0.5 - (bars * 12) / 2;
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
@@ -290,12 +464,20 @@ function MotionCanvasPreview() {
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedPillar, setSelectedPillar] = useState(null);
+  const [activeSubIndex, setActiveSubIndex] = useState(0);
 
   const filtered =
     activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      ? SHOWCASE
+      : SHOWCASE.filter((s) => s.category === activeCategory);
+
+  const openModal = (pillar) => {
+    setSelectedPillar(pillar);
+    setActiveSubIndex(0);
+  };
+
+  const activeSub = selectedPillar ? selectedPillar.subCategories[activeSubIndex] : null;
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-sky-500/30">
@@ -331,15 +513,15 @@ export default function App() {
         </div>
 
         <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl leading-[1.08]">
-          Digital &amp; Physical Designer,{' '}
+          Digital &amp; Physical Branding,{' '}
           <span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-            AI Creative,
+            AI Automation,
           </span>{' '}
-          Event Organizer &amp; Public Speaker.
+          Promotions, Events &amp; Speaking.
         </h1>
 
         <p className="mt-6 max-w-2xl text-base md:text-lg text-neutral-400 leading-relaxed">
-          I’m <strong className="text-white">{PROFILE.name}</strong>. I blend graphic design (print &amp; digital), automated AI video workflows, full-stack web catalogs, live event leadership (TEDx UNS, Pelindo 3), and public speaking across 30+ campuses in Central Java.
+          I’m <strong className="text-white">{PROFILE.name}</strong>. I combine graphic design, digital &amp; physical branding, offline/online promotion activations, AI chatbot &amp; video automation, full-stack web &amp; data dashboards, event leadership (TEDx UNS, Pelindo 3), and public speaking across 30+ campuses in Central Java.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -359,13 +541,9 @@ export default function App() {
           </a>
         </div>
 
-        {/* Metrics Strip */}
         <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
           {METRICS.map((m, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-white/10 bg-neutral-900/50 p-5"
-            >
+            <div key={i} className="rounded-2xl border border-white/10 bg-neutral-900/50 p-5">
               <div className="text-2xl md:text-3xl font-bold text-white">{m.value}</div>
               <div className="mt-1 text-sm font-medium text-sky-300">{m.label}</div>
               <div className="mt-0.5 text-xs text-neutral-500">{m.sub}</div>
@@ -374,13 +552,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* Flash View Showcase */}
+      {/* Flash View Showcase (8 Clean Pillars) */}
       <section id="work" className="mx-auto max-w-6xl px-5 py-14 border-t border-white/5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Flash View Showcase</h2>
             <p className="mt-1 text-sm text-neutral-400">
-              Click any card to inspect the role, tools, and business impact.
+              Click any pillar card to explore its sub-categories, image previews, and links.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -400,40 +578,47 @@ export default function App() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setSelectedProject(item)}
-              className={`group text-left rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-6 hover:border-sky-400/50 transition flex flex-col justify-between`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-200">
-                    {item.category}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-neutral-400 group-hover:text-white transition" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {filtered.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <button
+                key={pillar.id}
+                onClick={() => openModal(pillar)}
+                className={`group text-left rounded-2xl border border-white/10 bg-gradient-to-br ${pillar.accent} p-5 hover:border-sky-400/50 transition flex flex-col justify-between`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-200">
+                      <Icon className="h-3.5 w-3.5" /> {pillar.category}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-neutral-400 group-hover:text-white transition" />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-white leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-xs text-neutral-300 leading-relaxed">
+                    {pillar.subtitle}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-white leading-snug">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-sky-300">{item.client}</p>
-                <p className="mt-3 text-sm text-neutral-300 line-clamp-3">
-                  {item.summary}
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {item.tools.slice(0, 3).map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded border border-white/10 bg-neutral-950/50 px-2 py-0.5 text-[11px] text-neutral-400"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </button>
-          ))}
+                <div className="mt-4 flex flex-wrap gap-1">
+                  {pillar.subCategories.slice(0, 2).map((sub, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded border border-white/10 bg-neutral-950/50 px-2 py-0.5 text-[10px] text-neutral-300"
+                    >
+                      {sub.name.split(' (')[0]}
+                    </span>
+                  ))}
+                  {pillar.subCategories.length > 2 && (
+                    <span className="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[10px] text-sky-300">
+                      +{pillar.subCategories.length - 2} more
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -448,7 +633,7 @@ export default function App() {
               Automated 9:16 Vertical Video Systems
             </h2>
             <p className="mt-4 text-sm md:text-base text-neutral-300 leading-relaxed">
-              Every frame is designed around strict TikTok &amp; Reels UI safe zones (10%–20% top/bottom margin) so headlines never get blocked by captions or icons. I combine <strong className="text-white">HTML5 Canvas, Claude, Veo, HeyGen, and CapCut</strong> to rapidly turn automotive promos and educational scripts into crisp vertical videos.
+              Every frame is designed around strict TikTok &amp; Reels UI safe zones (10%–20% top/bottom margin) so headlines never get blocked by captions or icons. I combine <strong className="text-white">HTML5 Canvas, Claude, Veo, HeyGen, and CapCut</strong> to rapidly turn scripts into crisp vertical videos.
             </p>
             <div className="mt-6 space-y-2.5 text-sm text-neutral-300">
               <div className="flex items-center gap-2.5">
@@ -478,10 +663,7 @@ export default function App() {
           {STACK.map((group, idx) => {
             const Icon = group.icon;
             return (
-              <div
-                key={idx}
-                className="rounded-2xl border border-white/10 bg-neutral-900/50 p-5"
-              >
+              <div key={idx} className="rounded-2xl border border-white/10 bg-neutral-900/50 p-5">
                 <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-sky-400">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -546,49 +728,84 @@ export default function App() {
         </div>
 
         <footer className="mt-14 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
-          <span>© 2026 {PROFILE.name}. Built with React, Tailwind CSS &amp; Cloudflare Pages.</span>
+          <span>© 2026 {PROFILE.name}. Built with React, Tailwind CSS &amp; Cloudflare.</span>
           <span>{PROFILE.location}</span>
         </footer>
       </section>
 
-      {/* Lightbox Modal */}
-      {selectedProject && (
+      {/* Modal with Sub-Category Tabs & Image Preview Slot */}
+      {selectedPillar && activeSub && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-          onClick={() => setSelectedProject(null)}
+          onClick={() => setSelectedPillar(null)}
         >
           <div
-            className="w-full max-w-lg rounded-3xl border border-white/15 bg-neutral-900 p-6 md:p-8 shadow-2xl"
+            className="w-full max-w-2xl rounded-3xl border border-white/15 bg-neutral-900 p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="rounded-md bg-sky-500/20 px-2.5 py-1 text-[11px] font-semibold text-sky-300">
-                  {selectedProject.category}
+                  {selectedPillar.category}
                 </span>
-                <h3 className="mt-3 text-xl font-bold text-white">{selectedProject.title}</h3>
-                <p className="text-xs text-neutral-400 mt-1">
-                  {selectedProject.client} • {selectedProject.role}
-                </p>
+                <h3 className="mt-3 text-xl md:text-2xl font-bold text-white">
+                  {selectedPillar.title}
+                </h3>
+                <p className="text-xs text-neutral-400 mt-1">{selectedPillar.role}</p>
               </div>
               <button
-                onClick={() => setSelectedProject(null)}
+                onClick={() => setSelectedPillar(null)}
                 className="rounded-full bg-white/10 p-2 text-neutral-300 hover:bg-white/20"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-5 text-sm text-neutral-300 leading-relaxed">
-              {selectedProject.summary}
-            </p>
+            {/* Sub-Category Tabs */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {selectedPillar.subCategories.map((sub, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveSubIndex(idx)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    activeSubIndex === idx
+                      ? 'bg-white text-neutral-950 font-semibold'
+                      : 'border border-white/10 bg-neutral-950/60 text-neutral-300 hover:bg-white/10'
+                  }`}
+                >
+                  {sub.name}
+                </button>
+              ))}
+            </div>
 
-            <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
-              <strong>Impact:</strong> {selectedProject.impact}
+            {/* Image Preview Slot */}
+            <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-neutral-950">
+              {activeSub.image ? (
+                <img
+                  src={activeSub.image}
+                  alt={activeSub.name}
+                  className="w-full max-h-72 object-contain"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center py-12 px-4 text-center text-neutral-500">
+                  <ImageIcon className="h-8 w-8 mb-2 opacity-40" />
+                  <p className="text-xs">
+                    Preview space for <strong className="text-neutral-300">{activeSub.name}</strong>
+                  </p>
+                  <p className="text-[11px] mt-1 opacity-70">
+                    Upload image to <code>public/images/</code> and add its path in <code>src/App.jsx</code>
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-4">
+              <h4 className="text-sm font-semibold text-white">{activeSub.name}</h4>
+              <p className="mt-1.5 text-sm text-neutral-300 leading-relaxed">{activeSub.desc}</p>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-1.5">
-              {selectedProject.tools.map((t, i) => (
+              {selectedPillar.tools.map((t, i) => (
                 <span
                   key={i}
                   className="rounded-md border border-white/10 bg-neutral-950 px-2.5 py-1 text-xs text-neutral-300"
@@ -598,14 +815,14 @@ export default function App() {
               ))}
             </div>
 
-            {selectedProject.link && (
+            {activeSub.link && (
               <a
-                href={selectedProject.link}
+                href={activeSub.link}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-sm font-semibold text-neutral-950 hover:bg-neutral-200 transition"
               >
-                Open Live Link <ExternalLink className="h-4 w-4" />
+                Open Live Link / Sample <ExternalLink className="h-4 w-4" />
               </a>
             )}
           </div>
