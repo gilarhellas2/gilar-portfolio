@@ -53,45 +53,8 @@ const METRICS = [
 ];
 
 // ==========================================
-// MOCK DATA FOR INTERACTIVE UI/UX SANDBOX
-// ==========================================
-const MOCK_MODELS = [
-  { id: 'v1', name: 'Urban Matic 125', category: 'Matic', otr: 24800000, minDp: 1500000, badge: 'Best Seller' },
-  { id: 'v2', name: 'Street Sport 150', category: 'Sport', otr: 36500000, minDp: 3500000, badge: 'New Color' },
-  { id: 'v3', name: 'Daily Commuter 110', category: 'Matic', otr: 19200000, minDp: 1200000, badge: 'Promo' },
-  { id: 'v4', name: 'Touring ADV 160', category: 'Adventure', otr: 39800000, minDp: 4000000, badge: 'Hot' },
-  { id: 'v5', name: 'Neo Electric E1', category: 'EV', otr: 28500000, minDp: 2500000, badge: 'Eco' },
-];
-
-const MOCK_BRANCHES = [
-  { id: 'north', name: 'Branch North', reviewDone: 420, reviewTarget: 440, ahassMember: 310, aiHandled: 89, avgRespSec: 4.1, status: 'On Track' },
-  { id: 'central', name: 'Branch Central', reviewDone: 510, reviewTarget: 520, ahassMember: 445, aiHandled: 92, avgRespSec: 3.8, status: 'On Track' },
-  { id: 'south', name: 'Branch South', reviewDone: 285, reviewTarget: 350, ahassMember: 215, aiHandled: 84, avgRespSec: 5.4, status: 'Watch' },
-  { id: 'east', name: 'Branch East', reviewDone: 390, reviewTarget: 400, ahassMember: 298, aiHandled: 90, avgRespSec: 4.3, status: 'On Track' },
-  { id: 'west', name: 'Branch West', reviewDone: 240, reviewTarget: 310, ahassMember: 180, aiHandled: 81, avgRespSec: 6.0, status: 'Needs Focus' },
-  { id: 'hub', name: 'Main Hub (HO)', reviewDone: 610, reviewTarget: 620, ahassMember: 530, aiHandled: 95, avgRespSec: 3.2, status: 'On Track' },
-];
-
-const MOCK_AI_FLOWS = {
-  price: {
-    user: 'Cek harga & stok Urban Matic 125',
-    bot: 'Halo! Untuk Urban Matic 125 (Mock OTR Rp 24.800.000), stok tersedia 3 warna. Mau lanjut simulasi DP atau jadwalkan test ride?',
-    meta: 'Intent: Price Check • Response: 3.4s • Auto-resolved',
-  },
-  credit: {
-    user: 'Simulasi cicilan DP 2,5 juta tenor 35x',
-    bot: 'Estimasi angsuran Urban Matic 125 dengan DP Rp 2.500.000 (35 bln) adalah ~Rp 752.000/bln (ilustrasi). Mau saya sambungkan ke sales cabang terdekat?',
-    meta: 'Intent: Credit Sim • Response: 4.1s • Ready for Handover',
-  },
-  service: {
-    user: 'Booking servis berkala besok jam 10',
-    bot: 'Siap! Slot pukul 10:00 masih kosong di Branch Central. Cukup ketik nama & tipe unit Anda, antrean langsung saya amankan.',
-    meta: 'Intent: Service Booking • Response: 3.9s • Auto-resolved',
-  },
-};
-
-// ==========================================
 // 8 CLEAN MASTER PILLARS IN FLASH VIEW ("ALL")
+// 1 main preview image per showcase + bottom note
 // ==========================================
 const SHOWCASE = [
   {
@@ -103,35 +66,32 @@ const SHOWCASE = [
     accent: 'from-sky-500/20 to-blue-500/10',
     role: 'Digital Brand & Graphic Designer',
     tools: ['Graphic Design', 'Photoshop', 'Canva', 'Figma', 'CorelDraw', 'AI Prompting'],
+    image: '', // Example: '/images/digital-branding.jpg'
+    note: 'Complete digital design archives, monthly campaign kits, and e-catalog samples are available in the portfolio Drive folder.',
     subCategories: [
       {
         name: 'Promo & Campaign Key Visuals',
         desc: 'Monthly promotional posters, seasonal campaign visuals, recruitment graphics, greetings, and thematic key visuals optimized for digital distribution.',
-        image: '',
         link: 'https://instagram.com/centralsaktiofficial',
       },
       {
         name: 'E-Catalog & E-Brochure',
         desc: 'Structured digital product catalogs, interactive pricelist sheets, and mobile-friendly e-brochures designed for sales teams and WhatsApp sharing.',
-        image: '',
         link: 'https://www.centralsaktimotor.com',
       },
       {
         name: 'Digital Signage & Event Leaflets',
         desc: 'In-store digital signage screens, event leaflets, presentation decks, and live streaming overlay templates for social commerce broadcasts.',
-        image: '',
         link: '',
       },
       {
         name: 'Social Media Needs',
         desc: 'Consistent feeds, carousels, story sets, highlight covers, and campaign visual kits for multi-brand Instagram and TikTok channels.',
-        image: '',
         link: 'https://instagram.com/megaban.id',
       },
       {
         name: 'E-Commerce & Brand Identity',
         desc: 'Marketplace storefront banners, product thumbnail frames, campaign logos, color systems, and reusable brand identity guidelines.',
-        image: '',
         link: '',
       },
     ],
@@ -145,29 +105,27 @@ const SHOWCASE = [
     accent: 'from-amber-500/20 to-orange-500/10',
     role: 'Graphic, Print & Production Designer',
     tools: ['Graphic Design', 'CorelDraw', 'Print-Ready Prep', 'Apparel & Merch', 'Vendor QC'],
+    image: '', // Example: '/images/physical-branding.jpg'
+    note: 'Complete physical branding, outdoor signage, and merchandise production documentation are available in the portfolio Drive folder.',
     subCategories: [
       {
         name: 'Branding & Merch (Apparel, Tissue, Glass, Vest)',
         desc: 'Custom branded merchandise including tissue boxes, T-shirts, vests, mugs/glasses, tumblers, pouches, hand fans, pins, and keychains with vendor-ready production files.',
-        image: '',
         link: '',
       },
       {
         name: 'Outdoor Signage (MMT, Billboard & Umbul-Umbul)',
         desc: 'Large-format outdoor media including billboards, MMT banners, T-banners, X-banners, stage backdrops, flagchains, and umbul-umbul for showrooms and field events.',
-        image: '',
         link: '',
       },
       {
         name: 'Corporate Print & Cards',
         desc: 'Corporate calendars, ID cards, company profiles, basic training handbooks, promotional vouchers, and customer membership cards.',
-        image: '',
         link: '',
       },
       {
         name: 'POS Displays, Wobblers & Stickers',
         desc: 'Point-of-sale materials including wobblers, service reminder stickers, printed brochures, and acrylic desk displays across branch networks.',
-        image: '',
         link: '',
       },
     ],
@@ -181,17 +139,17 @@ const SHOWCASE = [
     accent: 'from-pink-500/20 to-rose-500/10',
     role: 'Promotion Strategist & Campaign Lead',
     tools: ['Campaign Planning', 'Activation Gimmicks', 'TikTok Live', 'Google Review Growth', 'Membership'],
+    image: '', // Example: '/images/promotion.jpg'
+    note: 'Includes promotional guideline drafts (juklak), offline event activation recaps, and digital conversion reports.',
     subCategories: [
       {
         name: 'Offline Promotions',
         desc: 'Multi-million rupiah lucky draws, discount vouchers, spin wheel activations, mystery pull prizes, vending claw machines, and seasonal thematic promos (Eid al-Adha, Lunar New Year, Eid al-Fitr).',
-        image: '',
         link: '',
       },
       {
         name: 'Online Promotions',
         desc: 'Special TikTok Live streaming promos, customer membership loyalty perks, and special rewards for customers submitting Google Reviews.',
-        image: '',
         link: 'https://instagram.com/centralsaktiofficial',
       },
     ],
@@ -205,23 +163,22 @@ const SHOWCASE = [
     accent: 'from-cyan-500/20 to-sky-500/10',
     role: 'AI Enthusiast & Workflow Architect',
     tools: ['Cekat.AI (WhatsApp API)', 'JSON & Structured Prompting', 'Claude / ChatGPT / Gemini', 'Supabase', 'GitHub / Cloudflare'],
+    image: '', // Example: '/images/ai-automation.jpg'
+    note: 'Focused on practical AI workflows combining structured JSON prompting, customer service automation, and rapid cloud deployment.',
     subCategories: [
       {
         name: 'CS Chatbot AI (Cekat.AI)',
         desc: 'Automated WhatsApp Business API customer service chatbot via Cekat.AI handling inquiries, promo info, and branch routing 24/7.',
-        image: '',
         link: '',
       },
       {
         name: 'Structured AI Prompting & JSON',
         desc: 'Designing reusable system prompts, JSON schemas, and structured workflows for consistent copywriting, design briefs, and automated data formatting.',
-        image: '',
         link: '',
       },
       {
         name: 'Web & Cloud Automation Stack',
         desc: 'Connecting AI-assisted coding and data pipelines with Supabase, GitHub, and Cloudflare for fast deployment, hosting, and workflow automation.',
-        image: '',
         link: '',
       },
     ],
@@ -235,23 +192,22 @@ const SHOWCASE = [
     accent: 'from-rose-500/20 to-red-500/10',
     role: 'LO, PIC & Event Promoter',
     tools: ['Stakeholder Management', 'Run-of-Show', 'Logistics', 'Event Branding'],
+    image: '', // Example: '/images/event-organizer.jpg'
+    note: 'Event documentation spans international-licensed conferences, national corporate roadshows, and regional community activations.',
     subCategories: [
       {
         name: 'International',
         desc: 'Liaison Officer (LO) experience for international-licensed campus conferences, managing speaker coordination, schedules, hospitality, and stage readiness.',
-        image: '',
         link: '',
       },
       {
         name: 'National',
         desc: 'Person in Charge (PIC) for corporate-to-campus roadshows, leading end-to-end execution, venue flow, cross-team coordination, and stakeholder alignment.',
-        image: '',
         link: '',
       },
       {
         name: 'Regional',
         desc: 'Coordinating community riding events, dealership field exhibitions, promotional setups, and branch-wide SOP socializations across regional areas.',
-        image: '',
         link: '',
       },
     ],
@@ -265,41 +221,37 @@ const SHOWCASE = [
     accent: 'from-violet-500/20 to-purple-500/10',
     role: 'Videographer, Video Editor & Basic Photographer',
     tools: ['Take Shooting', 'Video Editing', 'Basic Photography', 'CapCut', 'HTML5 Canvas'],
+    image: '', // Example: '/images/video-photo.jpg'
+    note: 'Full video reels, B-roll showcases, and photography collections can be reviewed via the linked social channels and Drive archive.',
     subCategories: [
       {
         name: 'Take Shooting, Editing & Basic Photography',
         desc: 'On-site video shooting (framing, camera movement, audio capture), post-production editing, and basic product/event photography for brand campaigns.',
-        image: '',
         link: '',
       },
       {
         name: 'Company Profile',
         desc: 'Structured brand storytelling videos highlighting networks, facilities, workshops, and corporate milestones.',
-        image: '',
         link: '',
       },
       {
         name: 'B-Roll Product Showcase',
         desc: 'Crisp automotive unit, product, and service showcase reels highlighting key features and visual angles.',
-        image: '',
         link: '',
       },
       {
         name: 'Motion Graphic',
         desc: 'Automated vertical motion graphics built with HTML5 Canvas, synthesized SFX, and clean social media safe zones.',
-        image: '',
         link: '',
       },
       {
         name: 'Short Viral Content',
         desc: 'Fast-paced 9:16 Reels and TikTok hooks tailored for automotive and lifestyle audiences to maximize reach and engagement.',
-        image: '',
         link: 'https://instagram.com/megaban.id',
       },
       {
         name: 'Education Content',
         desc: 'Informative short-form explainers on product care, industry tips, and daily facts for multi-channel short-form networks.',
-        image: '',
         link: '',
       },
     ],
@@ -313,53 +265,47 @@ const SHOWCASE = [
     accent: 'from-emerald-500/20 to-teal-500/10',
     role: 'Full-Stack Web & Analytics Developer',
     tools: ['React', 'Tailwind CSS', 'Supabase', 'Cloudflare', 'Google Apps Script', 'Looker Studio', 'Apify'],
+    image: '', // Example: '/images/web-data.jpg'
+    note: 'Live production web catalogs are accessible publicly; internal operational dashboards are shown as screenshots for confidentiality.',
     subCategories: [
       {
         name: 'Website',
         desc: 'Interactive corporate web catalogs built with React, Tailwind CSS, Supabase, and Cloudflare Pages/Workers.',
-        image: '',
         link: 'https://www.centralsaktimotor.com',
       },
       {
         name: 'Google Apps Script',
         desc: 'Custom web dashboards tracking membership activation, benefit claims, and operational KPIs across multiple branches.',
-        image: '',
         link: '',
       },
       {
         name: 'Looker Studio',
         desc: 'Executive reporting suites visualizing multi-branch promotional metrics, KPIs, and period-over-period comparisons.',
-        image: '',
         link: '',
       },
       {
         name: 'Promo Monitoring',
         desc: 'Real-time tracking dashboards for promotional realizations, redemptions, and branch target pacing.',
-        image: '',
         link: '',
       },
       {
         name: 'Automated Google Review Monitoring',
         desc: 'Automated review collection and pacing trackers across branch locations using scraping workflows and live dashboards.',
-        image: '',
         link: '',
       },
       {
         name: 'Credit Simulator',
         desc: 'Interactive installment and down-payment simulation modules embedded directly into web catalogs.',
-        image: '',
         link: 'https://www.centralsaktimotor.com',
       },
       {
         name: 'Automation Daily Report',
         desc: 'Automated daily and weekly branch reporting workflows replacing manual spreadsheet recaps.',
-        image: '',
         link: '',
       },
       {
         name: 's.id & Linktr.ee',
         desc: 'Centralized link-in-bio microsites organizing branch locations, promos, live streaming, and customer service channels.',
-        image: '',
         link: '',
       },
     ],
@@ -373,17 +319,17 @@ const SHOWCASE = [
     accent: 'from-purple-500/20 to-fuchsia-500/10',
     role: 'Keynote Speaker & Facilitator',
     tools: ['Public Speaking', 'Policy Frameworks', 'SOP Training', 'Audience Engagement'],
+    image: '', // Example: '/images/public-speaking.jpg'
+    note: 'Experienced in delivering keynote talks, campus workshops, and multi-branch corporate alignment sessions.',
     subCategories: [
       {
         name: 'Campus Speaking (30+ Universities)',
         desc: 'Delivered legislative, leadership, and organizational strategy talks across more than 30 university campuses.',
-        image: '',
         link: '',
       },
       {
         name: 'Corporate & Branch Socializations',
         desc: 'Facilitated online and offline standardization sessions covering membership programs, review targets, and digital operational SOPs.',
-        image: '',
         link: '',
       },
     ],
@@ -414,313 +360,6 @@ const STACK = [
     items: ['React, Tailwind, Supabase & Cloudflare', 'Google Apps Script & Looker Studio', 'Promo & Google Review Automation', 'Credit Simulator, s.id & Linktr.ee'],
   },
 ];
-
-// ==========================================
-// INTERACTIVE UI/UX SANDBOX COMPONENT
-// ==========================================
-function UiUxShowcase() {
-  const [selectedModel, setSelectedModel] = useState(MOCK_MODELS[0]);
-  const [dp, setDp] = useState(2500000);
-  const [tenor, setTenor] = useState(35);
-  const [activeMetric, setActiveMetric] = useState('review');
-  const [selectedBranch, setSelectedBranch] = useState(MOCK_BRANCHES[0]);
-  const [activeFlow, setActiveFlow] = useState('price');
-  const [viewMode, setViewMode] = useState('after');
-
-  const monthlyEst = Math.round(((selectedModel.otr - dp) * 1.18) / tenor);
-  const reviewPct = Math.round((selectedBranch.reviewDone / selectedBranch.reviewTarget) * 100);
-
-  return (
-    <section id="sandbox" className="mx-auto max-w-6xl space-y-8 px-5 py-14 border-t border-white/5 text-slate-100">
-      <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            UI/UX &amp; Product Systems
-          </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">
-            Interactive Sandbox Showcase
-          </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Interactive interface prototypes based on real workflows using anonymized mock data.
-          </p>
-        </div>
-        <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 w-fit">
-          Status: Illustrative Mock Data
-        </span>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* 1. Credit Simulator */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition hover:border-cyan-400/30 lg:col-span-5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold uppercase tracking-wider text-cyan-300">01 • B2C Funnel UI</span>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-slate-300">Spatial Glass</span>
-          </div>
-          <h3 className="mt-3 text-xl font-semibold text-white">Catalog &amp; Credit Simulator</h3>
-          <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            Reduces friction in estimating monthly installments before leads reach sales WhatsApp.
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {MOCK_MODELS.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => {
-                  setSelectedModel(m);
-                  setDp(Math.max(m.minDp, Math.min(dp, m.otr * 0.4)));
-                }}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                  selectedModel.id === m.id
-                    ? 'border-cyan-400 bg-cyan-400/15 text-cyan-200'
-                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-                }`}
-              >
-                {m.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-5 space-y-4 rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400">Mock OTR</span>
-              <span className="font-semibold text-white">Rp {selectedModel.otr.toLocaleString('id-ID')}</span>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Down Payment (DP)</span>
-                <span className="font-semibold text-cyan-300">Rp {dp.toLocaleString('id-ID')}</span>
-              </div>
-              <input
-                type="range"
-                min={selectedModel.minDp}
-                max={Math.round(selectedModel.otr * 0.4)}
-                step={250000}
-                value={dp}
-                onChange={(e) => setDp(Number(e.target.value))}
-                className="mt-2 w-full accent-cyan-400"
-              />
-            </div>
-
-            <div className="flex gap-2">
-              {[23, 29, 35].map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setTenor(t)}
-                  className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
-                    tenor === t ? 'bg-cyan-400 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'
-                  }`}
-                >
-                  {t} Mos
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-baseline justify-between border-t border-white/10 pt-3">
-              <span className="text-xs text-slate-400">Est. Installment</span>
-              <span className="text-lg font-bold text-white">
-                Rp {monthlyEst.toLocaleString('id-ID')}
-                <span className="text-xs font-normal text-slate-400">/mo</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Bento Telemetry Dashboard */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition hover:border-emerald-400/30 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold uppercase tracking-wider text-emerald-300">02 • Operational Telemetry</span>
-            <div className="flex rounded-full border border-white/10 bg-slate-950/60 p-1">
-              {[
-                { key: 'review', label: 'Google Review' },
-                { key: 'member', label: 'Membership' },
-                { key: 'ai', label: 'AI Chat' },
-              ].map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setActiveMetric(tab.key)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
-                    activeMetric === tab.key ? 'bg-emerald-400 text-slate-950' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <h3 className="mt-3 text-xl font-semibold text-white">Multi-Branch Performance Bento</h3>
-          <p className="mt-1 text-xs text-slate-400">
-            Glanceable status indicators helping management monitor daily pacing in seconds.
-          </p>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-              <div className="text-xs text-slate-400">Selected Branch</div>
-              <div className="mt-1 text-base font-bold text-white">{selectedBranch.name}</div>
-              <span
-                className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                  selectedBranch.status === 'On Track'
-                    ? 'bg-emerald-400/15 text-emerald-300'
-                    : selectedBranch.status === 'Watch'
-                    ? 'bg-amber-400/15 text-amber-300'
-                    : 'bg-rose-400/15 text-rose-300'
-                }`}
-              >
-                {selectedBranch.status}
-              </span>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-              <div className="text-xs text-slate-400">
-                {activeMetric === 'review' ? 'Review Pacing' : activeMetric === 'member' ? 'Active Members' : 'AI Resolved'}
-              </div>
-              <div className="mt-1 text-2xl font-bold text-white">
-                {activeMetric === 'review' ? `${reviewPct}%` : activeMetric === 'member' ? selectedBranch.ahassMember : `${selectedBranch.aiHandled}%`}
-              </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-emerald-400 transition-all duration-300"
-                  style={{
-                    width: `${
-                      activeMetric === 'review'
-                        ? Math.min(reviewPct, 100)
-                        : activeMetric === 'member'
-                        ? Math.min((selectedBranch.ahassMember / 550) * 100, 100)
-                        : selectedBranch.aiHandled
-                    }%`,
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-              <div className="text-xs text-slate-400">Avg. Response Time</div>
-              <div className="mt-1 text-2xl font-bold text-white">
-                {selectedBranch.avgRespSec}
-                <span className="text-sm font-normal text-slate-400"> sec</span>
-              </div>
-              <div className="mt-2 text-[11px] text-emerald-300">Auto-handover enabled</div>
-            </div>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {MOCK_BRANCHES.map((b) => (
-              <button
-                key={b.id}
-                onClick={() => setSelectedBranch(b)}
-                className={`rounded-xl border p-3 text-left transition ${
-                  selectedBranch.id === b.id
-                    ? 'border-emerald-400/50 bg-emerald-400/10'
-                    : 'border-white/5 bg-white/[0.02] hover:bg-white/[0.06]'
-                }`}
-              >
-                <div className="text-xs font-semibold text-white">{b.name}</div>
-                <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>{b.reviewDone}/{b.reviewTarget}</span>
-                  <span
-                    className={
-                      b.status === 'On Track' ? 'text-emerald-300' : b.status === 'Watch' ? 'text-amber-300' : 'text-rose-300'
-                    }
-                  >
-                    ●
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 3. Before / After + Conversational AI UX */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md lg:col-span-12">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-violet-300">
-                03 • Conversational AI &amp; Funnel UX
-              </span>
-              <h3 className="mt-1 text-xl font-semibold text-white">
-                Before vs After: Manual Chat → AI Quick-Reply Flow
-              </h3>
-            </div>
-            <div className="flex rounded-full border border-white/10 bg-slate-950/70 p-1">
-              <button
-                onClick={() => setViewMode('before')}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-                  viewMode === 'before' ? 'bg-rose-400/20 text-rose-200' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Before (Manual)
-              </button>
-              <button
-                onClick={() => setViewMode('after')}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-                  viewMode === 'after' ? 'bg-violet-400 text-slate-950' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                After (AI Flow)
-              </button>
-            </div>
-          </div>
-
-          {viewMode === 'before' ? (
-            <div className="mt-5 grid gap-4 rounded-2xl border border-rose-400/20 bg-rose-950/10 p-5 md:grid-cols-2">
-              <div className="space-y-2 text-sm text-slate-300">
-                <p className="font-semibold text-rose-300">Old Workflow Bottlenecks:</p>
-                <p>• Admins manually re-typed price tables and credit requirements repeatedly.</p>
-                <p>• High response delay outside working hours caused leads to drop off.</p>
-                <p>• Stock info, service booking, and branch routing were mixed in one thread.</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-slate-950/80 p-4 text-xs text-slate-400">
-                <div className="rounded-lg bg-white/5 p-3">
-                  “Halo kak, untuk pricelist bulan ini ada di file PDF ya, silakan dibuka dulu. Nanti kabari mau tipe apa &amp; DP berapa...”
-                </div>
-                <div className="mt-2 text-right text-[11px] text-rose-300">
-                  Avg. reply: 18–45 mins • High drop-off
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-5 grid gap-5 md:grid-cols-12">
-              <div className="flex flex-col justify-center gap-2 md:col-span-4">
-                <p className="mb-1 text-xs text-slate-400">Click a Quick-Reply simulation:</p>
-                {[
-                  { id: 'price', label: 'Check Price & Stock' },
-                  { id: 'credit', label: 'Installment Simulation' },
-                  { id: 'service', label: 'Service Booking' },
-                ].map((btn) => (
-                  <button
-                    key={btn.id}
-                    onClick={() => setActiveFlow(btn.id)}
-                    className={`rounded-xl border px-4 py-3 text-left text-xs font-semibold transition ${
-                      activeFlow === btn.id
-                        ? 'border-violet-400 bg-violet-400/15 text-violet-200'
-                        : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    → {btn.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="space-y-3 rounded-2xl border border-white/10 bg-slate-950/80 p-5 md:col-span-8">
-                <div className="ml-auto max-w-md rounded-2xl rounded-br-sm bg-violet-500/20 px-4 py-2.5 text-xs text-violet-100">
-                  {MOCK_AI_FLOWS[activeFlow].user}
-                </div>
-                <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/10 bg-white/5 px-4 py-3 text-xs leading-relaxed text-slate-200">
-                  {MOCK_AI_FLOWS[activeFlow].bot}
-                </div>
-                <div className="pt-2 text-[11px] font-medium text-emerald-300">
-                  {MOCK_AI_FLOWS[activeFlow].meta}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // ==========================================
 // 9:16 MOTION CANVAS PREVIEW
@@ -854,7 +493,6 @@ export default function App() {
           </div>
           <nav className="hidden md:flex items-center gap-6 text-sm text-neutral-400">
             <a href="#work" className="hover:text-white transition">Flash View</a>
-            <a href="#sandbox" className="hover:text-white transition">UI/UX Sandbox</a>
             <a href="#motion" className="hover:text-white transition">Motion Lab</a>
             <a href="#stack" className="hover:text-white transition">Core Stack</a>
             <a href="#links" className="hover:text-white transition">Channels</a>
@@ -949,7 +587,7 @@ export default function App() {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Flash View Showcase</h2>
             <p className="mt-1 text-sm text-neutral-400">
-              Click any pillar card to explore its sub-categories, image previews, and links.
+              Click any pillar card to explore its preview, sub-categories, and links.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -1012,9 +650,6 @@ export default function App() {
           })}
         </div>
       </section>
-
-      {/* Interactive UI/UX Sandbox Section */}
-      <UiUxShowcase />
 
       {/* Motion Lab Section */}
       <section id="motion" className="mx-auto max-w-6xl px-5 py-14 border-t border-white/5">
@@ -1127,7 +762,7 @@ export default function App() {
         </footer>
       </section>
 
-      {/* Modal with Sub-Category Tabs & Image Preview Slot */}
+      {/* Modal: 1 Main Preview Image per Showcase + Bottom Note */}
       {selectedPillar && activeSub && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
@@ -1171,21 +806,22 @@ export default function App() {
               ))}
             </div>
 
+            {/* Single Preview Image per Showcase */}
             <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-neutral-950">
-              {activeSub.image ? (
+              {selectedPillar.image ? (
                 <img
-                  src={activeSub.image}
-                  alt={activeSub.name}
+                  src={selectedPillar.image}
+                  alt={selectedPillar.title}
                   className="w-full max-h-72 object-contain"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center text-neutral-500">
                   <ImageIcon className="h-8 w-8 mb-2 opacity-40" />
                   <p className="text-xs">
-                    Preview space for <strong className="text-neutral-300">{activeSub.name}</strong>
+                    Preview space for <strong className="text-neutral-300">{selectedPillar.title}</strong>
                   </p>
                   <p className="text-[11px] mt-1 opacity-70">
-                    Upload image to <code>public/images/</code> and add its path in <code>src/App.jsx</code>
+                    Upload 1 hero image (1200×675 px) to <code>public/images/</code> and set <code>image</code> in <code>src/App.jsx</code>
                   </p>
                 </div>
               )}
@@ -1216,6 +852,13 @@ export default function App() {
               >
                 Open Live Link / Sample <ExternalLink className="h-4 w-4" />
               </a>
+            )}
+
+            {/* Bottom Portfolio Note */}
+            {selectedPillar.note && (
+              <p className="mt-5 border-t border-white/10 pt-4 text-xs text-neutral-400 leading-relaxed">
+                <strong className="text-neutral-200">Note:</strong> {selectedPillar.note}
+              </p>
             )}
           </div>
         </div>
